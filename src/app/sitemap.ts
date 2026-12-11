@@ -13,6 +13,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...posts.map((p) => `/su-kien/${p.slug}`),
     "/hop-tac/doanh-nghiep",
     "/hop-tac/truong-hoc",
+    "/tuyen-sinh",
     "/chinh-sach-bao-mat",
   ].map((path) => ({ url: new URL(path, site.url).href }));
 }

@@ -9,7 +9,7 @@ export const metadata = {
 };
 
 const classes: ImageId[] = ["lop-nghe-gop-y", "hoi-dap-cap", "lop-tieng-trung", "giao-vien-ban-ngu", "lop-thieu-nhi", "hai-ban-viet-bai", "co-giao-va-be"];
-const grid: ImageId[] = ["lop-nguoi-lon", "lop-tieng-trung", "phong-hoc", "lop-giao-vien-nuoc-ngoai", "loi-vao", "goc-hoc-tap"];
+const grid: ImageId[] = ["lop-nguoi-lon", "lop-tieng-trung", "co-giao-dung-lop", "lop-giao-vien-nuoc-ngoai", "loi-vao", "hai-ban-viet-bai"];
 const posters: ImageId[] = ["poster-khai-giang", "poster-tieng-trung", "poster-buoi-hoc-hsk"];
 
 export default function Students() {

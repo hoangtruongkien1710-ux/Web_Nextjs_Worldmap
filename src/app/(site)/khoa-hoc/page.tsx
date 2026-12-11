@@ -42,7 +42,7 @@ export default function Courses() {
       </Section>
       <ClassMoments />
       <Section title="Lớp học tại WorldMap">
-        <PhotoSlider label="Hình ảnh lớp học" ids={["lop-thieu-nhi", "lop-nghe-gop-y", "nhan-chung-nhan", "hoi-dap-cap", "goc-hoc-tap"]} />
+        <PhotoSlider label="Hình ảnh lớp học" ids={["lop-thieu-nhi", "lop-nghe-gop-y", "nhan-chung-nhan", "hoi-dap-cap", "co-giao-dung-lop"]} />
       </Section>
       <CtaBand />
     </>

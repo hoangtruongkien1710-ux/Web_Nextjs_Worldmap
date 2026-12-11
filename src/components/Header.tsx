@@ -6,7 +6,7 @@ import { usePathname } from "next/navigation";
 import { Phone } from "lucide-react";
 import { nav, site } from "@/data/site";
 
-export default function Header() {
+export default function Header({ menu = nav, home = "/", signup = "/lien-he#dang-ky" }: { menu?: { href: string; label: string }[]; home?: string; signup?: string }) {
   const path = usePathname();
   const [compact, setCompact] = useState(false);
 
@@ -27,7 +27,7 @@ export default function Header() {
   return (
     <header className={`site-header${compact ? " is-compact" : ""}`}>
       <div className="wrap header-row">
-        <Link className="brand" href="/">
+        <Link className="brand" href={home}>
           <Image src="/assets/logo.webp" alt="" width={52} height={52} priority />
           <span>
             <strong>WorldMap Edu</strong>
@@ -35,7 +35,7 @@ export default function Header() {
           </span>
         </Link>
         <nav className="main-nav" aria-label="Menu chính">
-          {nav.map((n) => {
+          {menu.map((n) => {
             const here = n.href === "/" ? path === "/" : path.startsWith(n.href);
             return (
               <Link key={n.href} href={n.href} aria-current={here ? "page" : undefined}>
@@ -48,7 +48,7 @@ export default function Header() {
           <a className="header-phone" href={site.tel}>
             <Phone size={18} aria-hidden /> {site.phone}
           </a>
-          <Link className="btn btn-gold" href="/lien-he#dang-ky">Đăng ký</Link>
+          <Link className="btn btn-gold" href={signup}>Đăng ký</Link>
         </div>
       </div>
     </header>

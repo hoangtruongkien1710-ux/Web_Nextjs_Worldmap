@@ -92,7 +92,7 @@ export const programs: Program[] = [
     id: "tieng-anh-tre-em",
     photo: "co-giao-va-be",
     stack: ["lop-thieu-nhi", "loi-vao"],
-    gallery: ["co-giao-va-be", "phong-hoc", "goc-hoc-tap", "lop-thieu-nhi"],
+    gallery: ["co-giao-va-be", "co-giao-dung-lop", "lop-thieu-nhi"],
     name: "Tiếng Anh trẻ em",
     glyph: "Abc",
     audience: "Trẻ 4–11 tuổi và học sinh THCS",

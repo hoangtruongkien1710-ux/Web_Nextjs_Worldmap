@@ -4,13 +4,13 @@ import { ClipboardCheck, MessageCircle, Phone } from "lucide-react";
 import { programs } from "@/data/courses";
 import { campuses, nav, site } from "@/data/site";
 
-export default function Footer() {
+export default function Footer({ menu = nav, home = "/", signup = "/lien-he#dang-ky" }: { menu?: { href: string; label: string }[]; home?: string; signup?: string }) {
   return (
     <>
       <footer className="footer">
         <div className="wrap footer-grid">
           <div>
-            <Link className="footer-logo" href="/">
+            <Link className="footer-logo" href={home}>
               <Image src="/assets/logo.webp" alt="Logo WorldMap Edu" width={96} height={96} />
             </Link>
             <p className="footer-brand">WorldMap Edu</p>
@@ -27,7 +27,7 @@ export default function Footer() {
           <div>
             <h2>Trang</h2>
             <ul className="footer-links">
-              {nav.map((n) => <li key={n.href}><Link href={n.href}>{n.label}</Link></li>)}
+              {menu.map((n) => <li key={n.href}><Link href={n.href}>{n.label}</Link></li>)}
             </ul>
           </div>
           <div>
@@ -43,7 +43,7 @@ export default function Footer() {
       </footer>
       <nav className="quick" aria-label="Liên hệ nhanh">
         <button type="button" popoverTarget="lien-he-nhanh"><Phone size={20} aria-hidden /> Liên hệ</button>
-        <Link href="/lien-he#dang-ky" className="quick-main"><ClipboardCheck size={20} aria-hidden /> Đăng ký</Link>
+        <Link href={signup} className="quick-main"><ClipboardCheck size={20} aria-hidden /> Đăng ký</Link>
       </nav>
       {/* popover của trình duyệt: bấm ra ngoài hoặc Esc là đóng, không cần JavaScript */}
       <div id="lien-he-nhanh" className="contact-pop" popover="auto">

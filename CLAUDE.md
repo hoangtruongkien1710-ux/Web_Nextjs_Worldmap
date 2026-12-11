@@ -33,6 +33,7 @@ Website nhiều trang (khách yêu cầu, **không phải landing page**).
 | `src/payload.config.ts`, `src/payload/collections.ts` | Cấu hình quản trị: Bài viết, Ảnh, Tài khoản |
 | `src/lib/content.ts` | Đọc bài viết từ cơ sở dữ liệu |
 | `db/`, `media/` | Dữ liệu và ảnh tải lên (không đưa lên Git) |
+| `src/app/(landing)/` | Trang đích `/tuyen-sinh`: ghép các phần của website; Header, Footer nhận menu neo trong trang. Phần trang chủ nằm ở `src/components/home.tsx`, form là popup `SignupPopup.tsx` |
 | `src/app/page.tsx` | Trang chủ. H1 là "WorldMap Edu" cỡ lớn (khách yêu cầu) |
 | `src/app/{gioi-thieu,hoc-vien,lien-he,chinh-sach-bao-mat}/page.tsx` | Trang đơn |
 | `src/app/khoa-hoc/page.tsx`, `khoa-hoc/[slug]/page.tsx` | Danh sách và 4 trang khóa học |

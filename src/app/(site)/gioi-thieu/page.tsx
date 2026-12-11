@@ -51,7 +51,7 @@ export default function About() {
             </dl>
           </div>
           <div className="framed">
-            <PhotoSlider label="Hình ảnh trung tâm" ids={["loi-vao", "tru-so", "toa-nha", "phong-hoc", "nhan-chung-nhan"]} />
+            <PhotoSlider label="Hình ảnh trung tâm" ids={["loi-vao", "tru-so", "toa-nha", "co-giao-dung-lop", "nhan-chung-nhan"]} />
           </div>
         </div>
       </Section>
@@ -107,7 +107,7 @@ export default function About() {
 
       <Section title="Phòng học" sub="Trang bị TV tương tác, học liệu trực quan và phần mềm quản lý lớp học.">
         <div className="about-grid">
-          <PhotoSlider label="Phòng học" ids={["phong-hoc", "goc-hoc-tap", "lop-thieu-nhi", "lop-nghe-gop-y"]} />
+          <PhotoSlider label="Phòng học" ids={["co-giao-dung-lop", "lop-tieng-trung", "lop-thieu-nhi", "lop-nghe-gop-y"]} />
           <div className="room-list">
             <div><h3>Phòng Standard · 15–20m²</h3><p>8–10 học viên. Nhỏ gọn, giàu tương tác, hợp lớp nhóm nhỏ, phonics, luyện nói.</p></div>
             <div><h3>Phòng Premium · 20–25m²</h3><p>12–15 học viên. Không gian lớn, hợp lớp doanh nghiệp, luyện thi HSK, Cambridge, IELTS.</p></div>

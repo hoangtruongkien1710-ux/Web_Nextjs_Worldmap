@@ -59,7 +59,7 @@ export default function Schools() {
         <Steps items={schoolProcess} />
       </Section>
       <Section title="Học cùng WorldMap">
-        <PhotoSlider label="Lớp học" ids={["lop-thieu-nhi", "phong-hoc", "giao-vien-ban-ngu", "nhan-chung-nhan"]} />
+        <PhotoSlider label="Lớp học" ids={["lop-thieu-nhi", "co-giao-dung-lop", "giao-vien-ban-ngu", "nhan-chung-nhan"]} />
       </Section>
       <CtaBand title="Mời thầy cô và nhà trường trao đổi" text="Gọi để hẹn lịch gặp và xem phòng học." />
     </>

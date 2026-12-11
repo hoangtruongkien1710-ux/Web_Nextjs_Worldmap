@@ -116,7 +116,6 @@ button, input, textarea { font: inherit; }
 .hero-slogan { margin-top: 1rem; font-size: clamp(1.35rem, 2.3vw, 1.9rem); font-weight: 700; color: var(--navy); line-height: 1.4; text-wrap: balance; }
 .hero-slogan em {
   font-style: normal; white-space: nowrap; color: var(--blue);
-  background: linear-gradient(transparent 70%, rgb(234 176 32 / .45) 70% 92%, transparent 92%);
 }
 .hero-lead { font-size: 1.15rem; color: var(--muted); max-width: 34rem; margin-top: 1.1rem; }
 .actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.75rem; }
@@ -180,6 +179,8 @@ button, input, textarea { font: inherit; }
 .slider-dots button { display: grid; place-items: center; min-width: 22px; height: 44px; padding: 0 5px; background: none; border: 0; cursor: pointer; }
 .slider-dots button::before { content: ""; width: 10px; height: 10px; background: #a9b9da; border-radius: 10px; transition: width .3s var(--ease), background-color .3s; }
 .slider-dots button[aria-current]::before { width: 26px; background: var(--blue); }
+/* Nhiều ảnh thì chấm sát nhau cho vừa một hàng trên điện thoại. */
+@media (max-width: 560px) { .slider-dots button { min-width: 14px; padding: 0 2px; } .slider-dots button::before { width: 8px; height: 8px; } .slider-dots button[aria-current]::before { width: 20px; } }
 
 /* ---------- Lộ trình và học phí ---------- */
 .panel { background: #fff; border: 1px solid var(--line); border-radius: var(--radius-lg); box-shadow: var(--shadow); padding: clamp(1.1rem, 3vw, 2.25rem); }
@@ -221,7 +222,8 @@ button, input, textarea { font: inherit; }
 .price-card .plain td:last-child { white-space: normal; font-weight: 400; font-size: inherit; color: inherit; }
 
 /* ---------- Kết quả học viên ---------- */
-.student-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; }
+.student-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.25rem; }
+@media (max-width: 960px) { .student-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; } }
 .student a { display: block; overflow: hidden; border: 1px solid var(--line); border-radius: var(--radius-lg); box-shadow: var(--shadow); }
 .student img { width: 100%; transition: transform .4s var(--ease); }
 @media (hover: hover) { .student a:hover img { transform: scale(1.03); } }
@@ -269,6 +271,14 @@ button, input, textarea { font: inherit; }
 .field { min-width: 0; }
 .field-wide { grid-column: 1 / -1; }
 .field > label:not(.consent) { display: block; margin-bottom: .35rem; font-weight: 600; font-size: .92rem; }
+/* Form đăng ký dạng popup (trang đích). */
+.popup { width: min(40rem, 94vw); max-height: 92dvh; padding: 0; overflow-y: auto; overscroll-behavior: contain; border: 0; border-radius: var(--radius-lg); box-shadow: var(--shadow-lg); }
+.popup::backdrop { background: rgb(6 23 71 / .6); }
+html:has(.popup[open]) { overflow: hidden; }
+.popup-head { position: sticky; top: 0; z-index: 1; display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: .75rem 1.15rem; background: #fff; border-bottom: 1px solid var(--line); }
+.popup-head h2 { font-size: 1.3rem; }
+.popup-head button { display: grid; place-items: center; width: 44px; height: 44px; flex-shrink: 0; background: var(--blue-50); color: var(--navy); border: 0; border-radius: 50%; cursor: pointer; }
+.popup .form-card { border: 0; box-shadow: none; }
 .form-group { margin: .5rem 0 0; padding-bottom: .35rem; border-bottom: 2px solid var(--gold); color: var(--navy); font-weight: 800; }
 .form-group:first-child { margin-top: 0; }
 .form-group small { display: block; color: var(--muted); font-weight: 400; font-size: .85rem; }
@@ -488,7 +498,7 @@ button, input, textarea { font: inherit; }
   .btn { min-height: 44px; font-size: .9rem; padding-inline: 1.05rem; }
   .partner-grid, .gallery, .campus-line { grid-template-columns: minmax(0, 1fr); }
   .campus-line li { padding-left: 4rem; }
-  .cards-3, .student-grid { grid-template-columns: minmax(0, 1fr); }
+  .cards-3 { grid-template-columns: minmax(0, 1fr); }
   .posters { flex-direction: column; align-items: stretch; }
   .posters > a { flex: none; }
   .slide img { aspect-ratio: 4 / 3; }

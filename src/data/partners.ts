@@ -20,7 +20,7 @@ export const enterpriseLevels = [
 export const formats = [
   { photo: "lop-nguoi-lon" as const, icon: Building2, title: "Tại doanh nghiệp", text: "Giảng viên đến phòng đào tạo của công ty, nhà máy. Tiết kiệm di chuyển, dễ quản lý sĩ số." },
   { photo: "lop-nghe-gop-y" as const, icon: School, title: "Tại trung tâm", text: "Học tại Võ Cường, Nam Sơn hoặc Đại Đồng, lớp nhóm 10–15 người." },
-  { photo: "goc-hoc-tap" as const, icon: Laptop, title: "Kết hợp trực tuyến", text: "Cho nhân sự đi công tác, làm việc phân tán hoặc cần thêm buổi luyện nói." },
+  { photo: "hoi-dap-cap" as const, icon: Laptop, title: "Kết hợp trực tuyến", text: "Cho nhân sự đi công tác, làm việc phân tán hoặc cần thêm buổi luyện nói." },
 ];
 
 export const enterpriseProcess = [

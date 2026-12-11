@@ -40,6 +40,8 @@ function luu(d) {
     chu(d.course),
     chu(d.source),
   ]);
+  // appendRow tự thêm giờ vào ô ngày: đặt lại để chỉ hiện ngày.
+  sheet.getRange(sheet.getLastRow(), 1).setNumberFormat("dd/mm/yyyy");
 }
 
 // Không cho dữ liệu lạ chạy thành công thức trong bảng tính.

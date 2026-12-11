@@ -25,7 +25,6 @@ cap = cv2.VideoCapture(VIDEO)
 for name, sec, left in [
     ("tru-so", 0.0, 0),
     ("giao-vien-ban-ngu", 7.2, 170),
-    ("phong-hoc", 9.0, 170),
     ("nhan-chung-nhan", 13.5, 170),
     ("lop-nguoi-lon", 15.3, 170),
     ("loi-vao", 2.7, 170),
@@ -45,7 +44,6 @@ def crop(im, box):
 for name, sec, box in [
     ("toa-nha", 1.5, (0.09, 0, 1, 0.84)),
     ("hai-ban-viet-bai", 3.3, (0.09, 0, 1, 1)),
-    ("goc-hoc-tap", 9.3, (0.09, 0, 1, 0.86)),
     ("co-giao-va-be", 18.0, (0.09, 0, 1, 0.81)),
     ("lop-thieu-nhi", 19.8, (0.09, 0, 1, 0.81)),
 ]:
@@ -108,3 +106,7 @@ for src, name, top in [("anh_tuyen.jpg", "lanh-dao-tuyen", 150), ("chi_thuy.webp
     im = ImageOps.exif_transpose(Image.open(f"Picture/lanh_dao/{src}")).convert("RGB")
     h = min(round(im.width * 5 / 4), im.height - top)
     im.crop((0, top, im.width, top + h)).resize((1000, 1250), Image.LANCZOS).save(f"public/assets/{name}.webp", quality=84)
+
+# Cô giáo đứng lớp thiếu nhi: cắt phần ảnh trong poster khai giảng.
+im = ImageOps.exif_transpose(Image.open("Picture/anh_khai_giang/face_wm_5.jpg")).convert("RGB")
+save(crop(im, (0.125, 0.148, 0.945, 0.43)), "co-giao-dung-lop")

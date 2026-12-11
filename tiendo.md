@@ -64,4 +64,8 @@
 - Thêm ảnh 2 lãnh đạo (anh Tuyến, chị Thuỷ) vào trang Giới thiệu; ảnh gốc ở `Picture/lanh_dao/`.
 - Theo khách: form đăng ký đủ cột như bảng theo dõi của trung tâm (học sinh, phụ huynh, khóa, nguồn); Google Sheet ghi 12 cột đúng thứ tự, không có STT. Đã thử với Sheet giả.
 - Đưa mã lên GitHub `hoangtruongkien1710-ux/Web_Nextjs_Worldmap` (kho công khai, khách đã biết).
+- Theo khách: thêm trang đích `/tuyen-sinh` (menu, chân trang riêng, form chung). Đã nối `GOOGLE_SCRIPT_URL` thật ở `.env.local`, gửi thử vào Sheet thành công.
+- Khách chê trang đích xấu: làm lại bằng đúng các phần của website; form đăng ký chuyển thành popup.
+- Theo khách: bỏ bài viết ở trang đích, thêm 2 slide ảnh, hiệu ứng hover/cuộn (`(landing)/landing.css`) và 3 khối nút đăng ký. Bỏ gạch chân vàng dưới "tiếng Anh, tiếng Trung"; ảnh học viên xếp 4 một hàng (cả web).
+- Khách thấy ảnh phòng học trống giống ảnh AI: xóa `phong-hoc`, `goc-hoc-tap` khỏi web. Thêm `co-giao-dung-lop` (cắt từ poster khai giảng).
 - Kỹ thuật: `deploy/google-sheet.gs`, JSON-LD, header bảo mật, `DEPLOY.md`. Thử form trọn vòng với Sheet giả: ghi đúng. Điện thoại 4G giả lập: LCP 1,5–2,3s; sửa CLS trang Tiếng Trung 0,28 → 0.

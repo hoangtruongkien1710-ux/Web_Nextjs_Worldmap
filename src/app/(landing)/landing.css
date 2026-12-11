@@ -1,0 +1,79 @@
+/* Hiệu ứng riêng cho trang đích. Giao diện chính vẫn ở globals.css. */
+
+/* ---------- Khối kêu gọi đăng ký ---------- */
+.lp-cta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.25rem 2rem; margin-block: .5rem; padding: clamp(1.35rem, 3vw, 2.25rem); border: 2px solid transparent; border-radius: var(--radius-lg); background: linear-gradient(#fff, #fff) padding-box, linear-gradient(110deg, var(--gold), var(--sky), var(--blue), var(--gold)) border-box; background-size: 100% 100%, 300% 100%; box-shadow: var(--shadow); }
+.lp-cta h2 { font-size: clamp(1.4rem, 2.6vw, 2rem); }
+.lp-cta p { color: var(--muted); }
+.lp-cta .btn { min-height: 56px; padding-inline: 2rem; font-size: 1.05rem; }
+
+/* Mũi tên nhích khi rê chuột. */
+.lp .btn svg:last-child { transition: translate .25s var(--ease); }
+@media (hover: hover) { .lp .btn-gold:hover svg:last-child { translate: 5px 0; } }
+
+/* Phần đầu trang cắt mọi thứ tràn ra: chừa đáy để vòng sáng quanh nút không bị cụt. */
+.lp .hero { padding-bottom: 2rem; }
+
+/* ---------- Hover ---------- */
+.lp .box-photo { overflow: hidden; border-radius: var(--radius); }
+.lp .box-photo img { transition: scale .5s var(--ease); }
+.lp .box-icon { transition: rotate .35s var(--ease), background-color .25s, color .25s; }
+.lp .reasons li { transition: translate .3s var(--ease); }
+.lp .campus-pin { transition: translate .3s var(--ease); }
+@media (hover: hover) {
+  .lp .box:hover .box-photo img { scale: 1.08; }
+  .lp .box:hover .box-icon { rotate: -8deg; background: var(--gold); color: var(--navy-deep); }
+  .lp .reasons li:hover { translate: 8px 0; }
+  .lp .campus-line li:hover .campus-pin { translate: 0 -7px; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Vệt sáng chạy qua nút đăng ký. */
+  body:has(.lp) .btn-gold, body:has(.lp) .quick a.quick-main { position: relative; overflow: hidden; isolation: isolate; }
+  body:has(.lp) .btn-gold::after, body:has(.lp) .quick a.quick-main::after {
+    content: ""; position: absolute; inset: 0; pointer-events: none;
+    background: linear-gradient(110deg, transparent 30%, rgb(255 255 255 / .75) 48%, transparent 66%);
+    translate: -110% 0; animation: shine 3s var(--ease) infinite;
+  }
+  @keyframes shine { 55%, 100% { translate: 110% 0; } }
+
+  /* Vòng sáng lan ra quanh nút lớn. */
+  .lp-cta .btn, .lp .hero .btn-gold { animation: pulse 2.2s ease-out infinite; }
+  @keyframes pulse { 0% { box-shadow: 0 0 0 0 rgb(234 176 32 / .65); } 75%, 100% { box-shadow: 0 0 0 16px rgb(234 176 32 / 0); } }
+
+  .lp-cta { animation: border-run 6s linear infinite; }
+  @keyframes border-run { to { background-position: 0 0, 300% 0; } }
+
+  /* Đầu trang: chữ trồi lên lần lượt. */
+  .lp .hero-text > * { animation: enter .7s var(--ease) both; }
+  .lp .hero-text > :nth-child(2) { animation-delay: .1s; }
+  .lp .hero-text > :nth-child(3) { animation-delay: .2s; }
+  .lp .hero-text > :nth-child(4) { animation-delay: .3s; }
+  .lp .hero-text > :nth-child(5) { animation-delay: .4s; }
+  .lp .hero .shot { animation: enter .9s var(--ease) .2s both; }
+  @keyframes enter { from { opacity: 0; translate: 0 28px; } }
+
+  .popup[open] { animation: pop .3s var(--ease); }
+  @keyframes pop { from { opacity: 0; translate: 0 30px; scale: .96; } }
+
+  /* Cuộn trang: trình duyệt cũ không hỗ trợ thì nội dung hiện bình thường. */
+  @supports (animation-timeline: view()) {
+    .lp-progress { position: fixed; z-index: 50; inset: 0 0 auto; height: 4px; background: linear-gradient(90deg, var(--blue), var(--gold)); transform-origin: left; animation: grow linear both; animation-timeline: scroll(root); }
+    @keyframes grow { from { scale: 0 1; } }
+
+    .lp .box, .lp .reasons li, .lp .faq details, .lp-cta-wrap { animation: up linear both; animation-timeline: view(); animation-range: entry 0% entry 40%; }
+    .lp .box:nth-child(2), .lp .reasons li:nth-child(2) { animation-range: entry 8% entry 50%; }
+    .lp .box:nth-child(3), .lp .reasons li:nth-child(3) { animation-range: entry 16% entry 60%; }
+    .lp .box:nth-child(4), .lp .reasons li:nth-child(4) { animation-range: entry 24% entry 70%; }
+    @keyframes up { from { opacity: 0; translate: 0 48px; } }
+
+    .lp .section .slider, .lp .video-frame { animation: zoom linear both; animation-timeline: view(); animation-range: entry 0% entry 50%; }
+    @keyframes zoom { from { opacity: .2; scale: .9; } }
+
+    .lp .intro > :first-child { animation: from-left linear both; animation-timeline: view(); animation-range: entry 0% entry 45%; }
+    .lp .intro > :last-child { animation: from-right linear both; animation-timeline: view(); animation-range: entry 0% entry 45%; }
+    @keyframes from-left { from { opacity: 0; translate: -40px 0; } }
+    @keyframes from-right { from { opacity: 0; translate: 40px 0; } }
+  }
+}
+/* Hiệu ứng trượt ngang không được làm trang cuộn ngang. */
+.lp { overflow-x: clip; }

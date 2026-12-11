@@ -216,7 +216,7 @@ export function StudentGrid() {
         <li key={s.name} className="student">
           {/* Tên, trường, điểm nằm sẵn trong ảnh. Bấm để xem cỡ lớn. */}
           <a href={`/assets/${s.img}.webp`} target="_blank" rel="noopener">
-            <Image src={`/assets/${s.img}.webp`} alt={`${s.name}, ${s.school}, đạt IELTS ${s.score}`} width={s.size} height={s.size} sizes="(max-width: 740px) 90vw, 590px" quality={85} />
+            <Image src={`/assets/${s.img}.webp`} alt={`${s.name}, ${s.school}, đạt IELTS ${s.score}`} width={s.size} height={s.size} sizes="(max-width: 960px) 45vw, 285px" quality={85} />
           </a>
         </li>
       ))}
