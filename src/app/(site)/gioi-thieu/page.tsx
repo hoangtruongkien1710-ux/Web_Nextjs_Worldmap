@@ -12,7 +12,6 @@ export const metadata = {
 
 const leaders = [
   { photo: "lanh-dao-tuyen" as const, name: "Ông Dương Văn Tuyến", role: "Chủ tịch Hội đồng Thành viên", text: "Định hướng chiến lược hệ sinh thái giáo dục, mở rộng mạng lưới hợp tác doanh nghiệp – trường học, đầu tư cơ sở vật chất và công nghệ giảng dạy." },
-  { photo: "lanh-dao-thuy" as const, name: "Bà Vũ Thanh Thuỷ", role: "Giám đốc Điều hành", text: "Trực tiếp điều hành hệ thống đào tạo, kiểm soát chất lượng giảng dạy, chuẩn đầu ra và tiêu chuẩn vận hành tại toàn bộ cơ sở." },
 ];
 
 const pillars = [

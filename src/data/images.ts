@@ -1,7 +1,6 @@
 // Mọi ảnh trong public/assets, gọi theo id. Tạo bằng scripts/media.py.
 export const images = {
   "lanh-dao-tuyen": { w: 1000, h: 1250, alt: "Ông Dương Văn Tuyến, Chủ tịch Hội đồng Thành viên" },
-  "lanh-dao-thuy": { w: 1000, h: 1250, alt: "Bà Vũ Thanh Thuỷ, Giám đốc Điều hành" },
   "co-giao-dung-lop": { w: 1343, h: 577, alt: "Cô giáo giảng bài, các bạn nhỏ giơ tay phát biểu" },
   "tru-so": { w: 1920, h: 1080, alt: "Trụ sở WorldMap Edu trên đường Bình Than nhìn từ trên cao" },
   "loi-vao": { w: 1750, h: 1080, alt: "Cô giáo đón học viên nhỏ tại cửa trung tâm WorldMap Edu" },

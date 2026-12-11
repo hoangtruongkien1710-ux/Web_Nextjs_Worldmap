@@ -14,13 +14,13 @@
 .lp .hero { padding-bottom: 2rem; }
 
 /* ---------- Hover ---------- */
-.lp .box-photo { overflow: hidden; border-radius: var(--radius); }
-.lp .box-photo img { transition: scale .5s var(--ease); }
+/* Phóng ảnh nhưng cắt phần dư ngay trên ảnh: cắt ở khung sẽ mất nửa icon. */
+.lp .box-photo img { clip-path: inset(0 round var(--radius)); transition: scale .5s var(--ease), clip-path .5s var(--ease); }
 .lp .box-icon { transition: rotate .35s var(--ease), background-color .25s, color .25s; }
 .lp .reasons li { transition: translate .3s var(--ease); }
 .lp .campus-pin { transition: translate .3s var(--ease); }
 @media (hover: hover) {
-  .lp .box:hover .box-photo img { scale: 1.08; }
+  .lp .box:hover .box-photo img { scale: 1.08; clip-path: inset(3.7% round var(--radius)); }
   .lp .box:hover .box-icon { rotate: -8deg; background: var(--gold); color: var(--navy-deep); }
   .lp .reasons li:hover { translate: 8px 0; }
   .lp .campus-line li:hover .campus-pin { translate: 0 -7px; }

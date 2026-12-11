@@ -69,3 +69,6 @@
 - Theo khách: bỏ bài viết ở trang đích, thêm 2 slide ảnh, hiệu ứng hover/cuộn (`(landing)/landing.css`) và 3 khối nút đăng ký. Bỏ gạch chân vàng dưới "tiếng Anh, tiếng Trung"; ảnh học viên xếp 4 một hàng (cả web).
 - Khách thấy ảnh phòng học trống giống ảnh AI: xóa `phong-hoc`, `goc-hoc-tap` khỏi web. Thêm `co-giao-dung-lop` (cắt từ poster khai giảng).
 - Kỹ thuật: `deploy/google-sheet.gs`, JSON-LD, header bảo mật, `DEPLOY.md`. Thử form trọn vòng với Sheet giả: ghi đúng. Điện thoại 4G giả lập: LCP 1,5–2,3s; sửa CLS trang Tiếng Trung 0,28 → 0.
+- Đưa web lên VPS dùng chung (chạy thử, chưa có tên miền và HTTPS, chưa cho Google lập chỉ mục): PM2 tự khởi động, sao lưu hằng ngày giữ 30 ngày. Chống virus ClamAV chờ khách chạy lệnh sudo. Còn thiếu: tên miền, HTTPS.
+- Gắn tên miền worldmap.edu.vn, HTTPS tự gia hạn; đóng cổng truy cập tạm. Chống virus đã cài. Còn chờ khách duyệt để bật SITE_INDEXING=on.
+- Theo khách: bỏ thẻ chị Thuỷ ở trang Giới thiệu; sửa icon thẻ ảnh bị cắt ở trang đích.

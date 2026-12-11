@@ -102,7 +102,7 @@ subprocess.run(
 print("video", (OUT / "video.mp4").stat().st_size // 1024, "KB")
 
 # Ảnh lãnh đạo: cùng tỉ lệ 4:5. Số thứ hai là mép trên khi cắt (px của ảnh gốc).
-for src, name, top in [("anh_tuyen.jpg", "lanh-dao-tuyen", 150), ("chi_thuy.webp", "lanh-dao-thuy", 0)]:
+for src, name, top in [("anh_tuyen.jpg", "lanh-dao-tuyen", 150)]:
     im = ImageOps.exif_transpose(Image.open(f"Picture/lanh_dao/{src}")).convert("RGB")
     h = min(round(im.width * 5 / 4), im.height - top)
     im.crop((0, top, im.width, top + h)).resize((1000, 1250), Image.LANCZOS).save(f"public/assets/{name}.webp", quality=84)
