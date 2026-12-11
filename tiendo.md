@@ -1,0 +1,65 @@
+# Tiến độ website WorldMap Edu
+
+**Đang ở:** khách duyệt giao diện. Phần kỹ thuật đã chuẩn bị xong, **chờ tài khoản Google, VPS, tên miền**.
+**Việc tiếp theo:** làm theo `DEPLOY.md`: cài Apps Script → đưa mã lên GitHub riêng tư → VPS → thử máy thật.
+**Xem thử:** `npm run dev` → http://127.0.0.1:3100
+
+## Giai đoạn
+
+- [x] GĐ 0: Khảo sát tài liệu, lập kế hoạch
+- [x] GĐ 1: Dựng dự án, nén ảnh, nhập dữ liệu Anh – Trung
+- [x] GĐ 2: Trang chủ
+- [x] GĐ 3: Trang khóa học (Anh – Trung; thiết kế để sau)
+- [x] GĐ 4: Giới thiệu, Học viên, Hợp tác
+- [ ] GĐ 5: Liên hệ, chính sách, 404, mã Google Sheet **đã xong**; còn cài vào tài khoản Google thật
+- [ ] GĐ 6: sitemap, robots, JSON-LD, header bảo mật, đo tốc độ **đã xong**; còn thử máy thật
+- [ ] GĐ 7: Đưa lên VPS (đã có `DEPLOY.md` và `deploy/`)
+
+## Chờ khách
+
+- [x] Học phí: giữ nguyên
+- [x] Học viên đồng ý đăng ảnh, tên, trường, điểm
+- [x] Cơ sở theo hồ sơ năng lực
+- [x] Duyệt giao diện
+- [ ] Link Google Maps chuẩn của 3 cơ sở (khách sẽ gửi sau; đã gỡ bản đồ và nút chỉ đường)
+- [ ] Duyệt trang chính sách bảo mật
+- [ ] Hồ sơ năng lực PDF cho tải trên trang Hợp tác: đồng ý không
+- [ ] Phụ huynh đồng ý cho ảnh/video có trẻ em
+- [ ] Điều kiện "Đảm bảo đỗ" HSK
+- [ ] Lớp IELTS miễn phí còn tuyển không
+- [x] Link Facebook
+- [ ] Tài khoản Google nhận đăng ký, VPS, tên miền
+
+## Nhật ký
+
+### 11/12/2026
+- Đọc kinh nghiệm, hồ sơ năng lực, ảnh học phí, ảnh hoạt động, video. Tạo `Kehoach.md`, `tiendo.md`, `CLAUDE.md`.
+- Dựng Next.js, làm trang chủ (Anh – Trung). Cắt video còn 20 giây vì màn kết viết sai "WODRLDMAP EDU".
+- Đã kiểm: build, typecheck, 3 test form; không tràn ngang ở 360/390/768/1024/1366/1920; tab, form, video, menu điện thoại chạy đúng (Edge giả lập, chưa thử máy thật).
+- Form **chưa nhận được đăng ký** vì chưa có `GOOGLE_SCRIPT_URL`; web báo khách gọi điện.
+- Khách yêu cầu website nhiều trang: tách thành 13 trang + 404.
+- Theo khách: H1 "WorldMap Edu" cỡ lớn ở trang chủ; logo ở footer; bỏ các nền xen kẽ, dùng nền trắng.
+- Đã kiểm 13 trang ở 360/768/1366: không tràn ngang, không lỗi JS, không liên kết hỏng.
+- Theo khách: kết quả học viên hiện nguyên poster, xếp 2 cột to (thay ảnh chân dung cắt nhỏ). Địa chỉ in trên poster khác hồ sơ (ghi "Cơ sở 2: Đại Đồng").
+- Theo khách: ảnh đầu mỗi trang có 3 thẻ slogan kèm icon; thêm slide ảnh (mũi tên, chấm, tự chạy), cụm ảnh chồng nhau, image box; thêm ảnh cắt từ video và poster.
+- Theo khách: tạm gỡ Google Maps.
+- Theo khách: gộp nút Gọi và Zalo thành nút "Gọi điện", bấm hiện số điện thoại, Zalo, Facebook.
+- Đã kiểm: typecheck, build, 3 test; 13 trang ở 360/768/1366 không tràn ngang, không lỗi JS, không ảnh hay liên kết hỏng; slide và nút liên hệ chạy đúng.
+- Thêm 5 ảnh lớp học khách gửi (`Picture/anh_lop_hoc/buoi_hoc_1..5.jpg`): mục 4 bước buổi học ở Trang chủ và Khóa học, thêm vào các slide. Ảnh gốc có lỗi: ảnh 2 "đế dễ nhớ", ảnh 5 "Vố Cường".
+- Sửa ảnh mờ: khai báo đúng độ rộng ảnh cần tải; bỏ 4 ảnh cắt nhỏ từ poster, thay ảnh nét. Còn mờ nhẹ: ảnh Đinh Quốc Đạt (file gốc chỉ 590px).
+- Theo khách: ảnh đầu mỗi trang tự chạy slide; nút nổi đổi chữ thành "Liên hệ".
+- Theo khách: form đăng ký đổi "Khóa học quan tâm" thành ô tự nhập, bỏ "Cơ sở gần bạn".
+- Theo khách: slide đầu trang chạy 2 giây một ảnh, bỏ nút trái phải.
+- Khách thấy ảnh cận cảnh: bỏ ảnh `nhom-hoc-sinh`, thay ảnh toàn lớp trong các slide.
+- Theo khách: poster xếp một hàng cao bằng nhau (Học viên, Tiếng Trung).
+- Theo khách: thêm mục Sự kiện (`/su-kien`) với 3 bài đầu viết từ poster đã có, chưa ghi ngày. Đăng bài mới bằng cách thêm vào `src/data/events.ts` rồi build lại.
+- Khách chê mờ, xấu: bỏ và xóa ảnh `lop-man-hinh` (ảnh 1/5 khách gửi) khỏi web.
+- Theo khách: bài viết có cột "Bài mới nhất" bên phải và "Bài viết liên quan" phía dưới.
+- Theo khách: làm lại trang Giới thiệu theo mẫu vworldgroup.vn/gioi-thieu (ảnh nền mờ, "Chúng tôi là ai" + bảng thông tin + slide, lãnh đạo, thẻ Sứ mệnh/Tầm nhìn, 3 cột).
+- Theo khách: bỏ hàng số liệu ở trang chủ và thẻ "IELTS 8.0" (trang chủ, Học viên).
+- Theo khách: thêm mục giới thiệu trung tâm ngay dưới phần đầu trang chủ.
+- Theo khách: bỏ thẻ chữ nằm giữa cạnh ảnh đầu trang; còn 2 thẻ (trên phải, dưới trái).
+- Theo khách: thêm trang quản trị `/admin` (Payload + SQLite) **chỉ để đăng tin tức**, còn lại sửa trong mã. Thử đăng bài kèm ảnh qua giao diện: hiện ngay trên web; người chưa đăng nhập bị chặn. Bản mã trước khi thêm: `../WorldMap-truoc-payload.tar.gz`.
+- Trang quản trị: bật chèn bảng; sửa bảng trong bài hiển thị sai trên điện thoại. Theo khách: thay bài cũ bằng 3 bài tư vấn mẫu (trẻ em, IELTS, tiếng Trung), cần trung tâm đọc duyệt. Bản dữ liệu trước khi xóa bài: `db/worldmap-truoc-khi-xoa-bai.db`.
+- Thêm ảnh 2 lãnh đạo (anh Tuyến, chị Thuỷ) vào trang Giới thiệu; ảnh gốc ở `Picture/lanh_dao/`.
+- Kỹ thuật: `deploy/google-sheet.gs`, JSON-LD, header bảo mật, `DEPLOY.md`. Thử form trọn vòng với Sheet giả: ghi đúng. Điện thoại 4G giả lập: LCP 1,5–2,3s; sửa CLS trang Tiếng Trung 0,28 → 0.

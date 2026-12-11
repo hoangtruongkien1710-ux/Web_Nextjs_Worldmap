@@ -1,0 +1,19 @@
+[Unit]
+Description=Website WorldMap Edu
+After=network.target
+
+[Service]
+User=worldmap
+Group=worldmap
+WorkingDirectory=/home/worldmap/app
+EnvironmentFile=/home/worldmap/config/app.env
+Environment=NODE_ENV=production
+Environment=NODE_OPTIONS=--max-old-space-size=512
+ExecStart=/opt/node/bin/node /home/worldmap/app/node_modules/next/dist/bin/next start --hostname 127.0.0.1 --port 3000
+Restart=always
+RestartSec=5
+NoNewPrivileges=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target

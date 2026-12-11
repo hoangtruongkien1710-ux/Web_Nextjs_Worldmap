@@ -1,0 +1,16 @@
+node_modules/
+.next*/
+.env*
+*.tsbuildinfo
+next-env.d.ts
+!deploy/app.env.example
+# Ảnh lớp online lộ thông tin cá nhân: không đưa lên Git.
+lop_online_*
+# Dữ liệu quản trị
+/db/
+/media/
+# Tệp gốc khách gửi (ảnh, video, bảng giá, hồ sơ): giữ ở máy, web dùng bản nén trong public/assets/.
+/Picture/
+/Price/
+/*.pdf
+/Kinh_nghiem_web/
