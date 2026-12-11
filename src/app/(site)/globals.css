@@ -269,7 +269,10 @@ button, input, textarea { font: inherit; }
 .field { min-width: 0; }
 .field-wide { grid-column: 1 / -1; }
 .field > label:not(.consent) { display: block; margin-bottom: .35rem; font-weight: 600; font-size: .92rem; }
-.field input:not([type="checkbox"]), .field textarea { resize: vertical; width: 100%; min-height: 46px; padding: .55rem .8rem; font-size: 16px; color: var(--ink); background: #fff; border: 1.5px solid #b9c5da; border-radius: var(--radius-sm); }
+.form-group { margin: .5rem 0 0; padding-bottom: .35rem; border-bottom: 2px solid var(--gold); color: var(--navy); font-weight: 800; }
+.form-group:first-child { margin-top: 0; }
+.form-group small { display: block; color: var(--muted); font-weight: 400; font-size: .85rem; }
+.field input:not([type="checkbox"]), .field textarea, .field select { resize: vertical; width: 100%; min-height: 46px; padding: .55rem .8rem; font-size: 16px; color: var(--ink); background: #fff; border: 1.5px solid #b9c5da; border-radius: var(--radius-sm); }
 .field [aria-invalid] { border-color: var(--error) !important; outline-color: var(--error); }
 .field-error { margin: .3rem 0 0; color: var(--error); font-size: .85rem; }
 .consent { display: flex; gap: .65rem; align-items: flex-start; font-size: .92rem; cursor: pointer; min-height: 44px; }
@@ -277,7 +280,7 @@ button, input, textarea { font: inherit; }
 .form-message { margin: 0 0 .75rem; padding: .7rem .9rem; background: #fdecea; color: var(--error); border-radius: var(--radius-sm); font-weight: 600; font-size: .95rem; }
 .trap { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
 .form-done { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 1.5rem; }
-.form-done svg { color: #1c8a4a; margin-bottom: .75rem; }
+.form-done svg { color: #1c8a4a; margin: 0 auto .75rem; }
 
 /* ---------- Chân trang ---------- */
 .footer { background: var(--navy-deep); color: #c9d4ee; padding-block: 2.75rem; font-size: .93rem; }

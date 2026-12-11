@@ -14,7 +14,7 @@ export default function Privacy() {
       <Section>
         <div className="prose">
           <h2>Chúng tôi thu thập gì</h2>
-          <p>Khi bạn gửi form đăng ký: họ tên, số điện thoại, khóa học quan tâm và cơ sở bạn chọn.</p>
+          <p>Những gì bạn điền trong form đăng ký: họ tên, ngày sinh, giới tính, trường, địa chỉ và số điện thoại của học sinh; họ tên, quan hệ và số điện thoại của phụ huynh; khóa học quan tâm; nguồn bạn biết đến trung tâm. Ô không bắt buộc thì bạn có thể để trống.</p>
           <h2>Dùng để làm gì</h2>
           <p>Chỉ để gọi lại tư vấn khóa học và xếp lớp. Chúng tôi không bán thông tin của bạn.</p>
           <h2>Lưu ở đâu</h2>

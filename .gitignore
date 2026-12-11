@@ -9,8 +9,3 @@ lop_online_*
 # Dữ liệu quản trị
 /db/
 /media/
-# Tệp gốc khách gửi (ảnh, video, bảng giá, hồ sơ): giữ ở máy, web dùng bản nén trong public/assets/.
-/Picture/
-/Price/
-/*.pdf
-/Kinh_nghiem_web/

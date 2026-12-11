@@ -62,4 +62,6 @@
 - Theo khách: thêm trang quản trị `/admin` (Payload + SQLite) **chỉ để đăng tin tức**, còn lại sửa trong mã. Thử đăng bài kèm ảnh qua giao diện: hiện ngay trên web; người chưa đăng nhập bị chặn. Bản mã trước khi thêm: `../WorldMap-truoc-payload.tar.gz`.
 - Trang quản trị: bật chèn bảng; sửa bảng trong bài hiển thị sai trên điện thoại. Theo khách: thay bài cũ bằng 3 bài tư vấn mẫu (trẻ em, IELTS, tiếng Trung), cần trung tâm đọc duyệt. Bản dữ liệu trước khi xóa bài: `db/worldmap-truoc-khi-xoa-bai.db`.
 - Thêm ảnh 2 lãnh đạo (anh Tuyến, chị Thuỷ) vào trang Giới thiệu; ảnh gốc ở `Picture/lanh_dao/`.
+- Theo khách: form đăng ký đủ cột như bảng theo dõi của trung tâm (học sinh, phụ huynh, khóa, nguồn); Google Sheet ghi 12 cột đúng thứ tự, không có STT. Đã thử với Sheet giả.
+- Đưa mã lên GitHub `hoangtruongkien1710-ux/Web_Nextjs_Worldmap` (kho công khai, khách đã biết).
 - Kỹ thuật: `deploy/google-sheet.gs`, JSON-LD, header bảo mật, `DEPLOY.md`. Thử form trọn vòng với Sheet giả: ghi đúng. Điện thoại 4G giả lập: LCP 1,5–2,3s; sửa CLS trang Tiếng Trung 0,28 → 0.
