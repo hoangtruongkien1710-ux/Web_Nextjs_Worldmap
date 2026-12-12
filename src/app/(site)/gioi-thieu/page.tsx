@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { BadgeCheck, FileText, GraduationCap, Network, ShieldCheck, Sprout } from "lucide-react";
+import { BadgeCheck, FileText, ShieldCheck } from "lucide-react";
 import { CampusList, CtaBand, Features, Photo, PhotoSlider, Section } from "@/components/blocks";
 import { purpose } from "@/data/content";
 import { campuses, site } from "@/data/site";
@@ -12,12 +12,6 @@ export const metadata = {
 
 const leaders = [
   { photo: "lanh-dao-tuyen" as const, name: "Ông Dương Văn Tuyến", role: "Chủ tịch Hội đồng Thành viên", text: "Định hướng chiến lược hệ sinh thái giáo dục, mở rộng mạng lưới hợp tác doanh nghiệp – trường học, đầu tư cơ sở vật chất và công nghệ giảng dạy." },
-];
-
-const pillars = [
-  { icon: Network, title: "Kết nối", text: "Liên kết với doanh nghiệp, trường học và giáo viên để đưa ngoại ngữ vào đúng nơi người học cần." },
-  { icon: GraduationCap, title: "Đào tạo", text: "Dạy ngoại ngữ ứng dụng với giáo trình chuẩn hóa, xếp lớp theo bài kiểm tra đầu vào." },
-  { icon: Sprout, title: "Phát triển", text: "Giúp thế hệ trẻ bước ra thế giới và người lao động bứt phá trong sự nghiệp." },
 ];
 
 export default function About() {
@@ -41,7 +35,9 @@ export default function About() {
           <div>
             <p className="eyebrow">Chúng tôi là ai</p>
             <h2>Công ty TNHH <span>World Map Việt Nam</span></h2>
-            <p>Ngoại ngữ không chỉ là một môn học, mà là chiếc cầu nối mở ra tri thức, văn hóa và cơ hội, cho thế hệ trẻ bước ra thế giới và cho người lao động bứt phá trong sự nghiệp.</p>
+            {/* Nguyên văn hồ sơ năng lực, trang 2. */}
+            <p><strong>WorldMap Edu</strong> là hệ thống Trung tâm Ngoại ngữ &amp; Kỹ năng tại Bắc Ninh, chuyên cung cấp giải pháp đào tạo ngoại ngữ ứng dụng và kỹ năng làm việc thực tế – kết hợp giáo trình chuẩn hóa với công nghệ quản trị đào tạo hiện đại.</p>
+            <p>Chúng tôi tin ngoại ngữ không chỉ là một môn học, mà là <strong>chiếc cầu nối</strong> mở ra tri thức, văn hóa và cơ hội – cho thế hệ trẻ bước ra thế giới, và cho người lao động bứt phá trong sự nghiệp.</p>
             <dl className="info">
               <div><dt>Tên trung tâm</dt><dd>{site.fullName}</dd></div>
               <div><dt>Mã số thuế</dt><dd>{site.taxCode}</dd></div>
@@ -74,32 +70,23 @@ export default function About() {
 
       <Section>
         <div className="mv">
-          {purpose.map(({ icon: Icon, label, title, text }) => (
+          {purpose.map(({ icon: Icon, label, text }) => (
             <article key={label}>
               <span><Icon size={28} aria-hidden /></span>
               <p className="eyebrow">{label}</p>
-              <h2>{title}</h2>
-              <p>{text}</p>
+              <p className="mv-text">{text}</p>
             </article>
           ))}
         </div>
-        <ul className="pillars">
-          {pillars.map(({ icon: Icon, title, text }) => (
-            <li key={title}>
-              <Icon size={24} aria-hidden />
-              <div><h3>{title}</h3><p>{text}</p></div>
-            </li>
-          ))}
-        </ul>
       </Section>
 
       <Section title="Pháp lý minh bạch" sub={`${site.company} · Mã số thuế ${site.taxCode}`}>
         <Features
           cols={3}
           items={[
-            { icon: BadgeCheck, title: "Được cấp phép", text: "Có giấy chứng nhận đăng ký doanh nghiệp và giấy phép hoạt động đào tạo ngoại ngữ do Sở GD&ĐT tỉnh Bắc Ninh cấp." },
-            { icon: FileText, title: "Hợp đồng và hóa đơn", text: "Ký hợp đồng đào tạo, liên kết, thỉnh giảng rõ quyền lợi và trách nhiệm. Xuất hóa đơn hợp lệ." },
-            { icon: ShieldCheck, title: "Bảo mật", text: "Giữ kín tài liệu và quy trình nội bộ của đối tác." },
+            { icon: BadgeCheck, title: "Tư cách hoạt động hợp pháp", text: "Giấy chứng nhận đăng ký doanh nghiệp. Giấy phép hoạt động đào tạo ngoại ngữ do Sở GD&ĐT tỉnh Bắc Ninh cấp." },
+            { icon: FileText, title: "Hợp đồng và tài chính chuẩn mực", text: "Ký hợp đồng đào tạo, hợp đồng liên kết, thỉnh giảng rõ quyền lợi, trách nhiệm. Xuất hóa đơn hợp lệ, hạch toán chi phí minh bạch." },
+            { icon: ShieldCheck, title: "Bảo mật", text: "Bảo mật tài liệu, quy trình nội bộ của đối tác." },
           ]}
         />
       </Section>

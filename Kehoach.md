@@ -91,7 +91,7 @@ Dùng ở trang trẻ em, 404, và thông báo gửi form thành công. Không d
 └──────────────────────────────────────────────────┘
 ```
 
-Điện thoại: 1 cột, menu hiện sẵn 3×2 dưới logo (không dùng ☰), nút nổi Gọi/Zalo/Đăng ký.
+Điện thoại: 1 cột, menu là nút ☰ xổ danh sách (khách đổi ý 12/2026, trước đó là lưới 3×2), một nút tròn gọi điện ở góc phải dưới mở số, Zalo, Facebook.
 
 Form chỉ 3 ô: họ tên, số điện thoại, khóa quan tâm (ô tự nhập); kèm ô đồng ý liên hệ.
 

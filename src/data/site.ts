@@ -9,7 +9,7 @@ export const site = {
   tel: "tel:0984938163",
   zalo: "https://zalo.me/0984938163",
   facebook: "https://www.facebook.com/WorldMapVietNam",
-  url: process.env.SITE_URL || "https://worldmapedu.vn",
+  url: process.env.SITE_URL || "https://worldmap.edu.vn",
 };
 
 export const campuses = [

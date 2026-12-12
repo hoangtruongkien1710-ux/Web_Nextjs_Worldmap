@@ -245,3 +245,44 @@ free -m; df -h
 | Ảnh bị mờ | Ảnh nguồn nhỏ, `quality` thấp hoặc `sizes` quá nhỏ |
 | Máy khách báo `DNS_PROBE_FINISHED_BAD_CONFIG` | Lỗi mạng máy đó: `ipconfig /flushdns` hoặc đổi DNS |
 | Slide không tự chạy trên máy khách | Windows tắt hiệu ứng (`prefers-reduced-motion`) |
+
+## L. Web nhỏ chỉ đăng tin: SQLite thay PostgreSQL
+- Payload + SQLite: dữ liệu là một tệp, không cần cài máy chủ cơ sở dữ liệu.
+- Chỉ đưa phần đăng tin vào trang quản trị nếu khách chỉ cần vậy. Hỏi trước khi đưa mọi nội dung vào Payload.
+- Bài trên máy mình và trên VPS là **hai bản riêng**. Cập nhật mã không được chép đè cơ sở dữ liệu trên VPS. Nói rõ với khách: đăng bài ở web thật.
+- Next 15.4 (Payload chưa nhận 15.5), TypeScript 5 (bản 7 không chạy với Next 15).
+- Muốn chèn bảng trong bài: bật `EXPERIMENTAL_TableFeature()` cho trình soạn thảo.
+
+## M. VPS dùng chung nhiều web, không có root
+Làm khi máy đã chạy web khác. Khác mục H:
+1. **Chỉ xem trước**: web nào đang chạy, cổng nào đã dùng (`ss -tln`), RAM, ổ đĩa, `pm2 list`. Báo khách rồi mới cài.
+2. Không khởi động lại máy, không `apt upgrade`, không đụng web khác.
+3. Cài trong thư mục người dùng, chạy bằng PM2 ở cổng còn trống:
+   ```bash
+   pm2 start node_modules/next/dist/bin/next --name APP --max-memory-restart 700M -- start -H 127.0.0.1 -p CONG
+   pm2 save    # tự bật lại khi máy khởi động (dịch vụ pm2-TEN_NGUOI_DUNG phải enabled)
+   ```
+4. Việc cần sudo (Nginx, HTTPS, cài gói): soạn script, khách tự chạy và gõ mật khẩu. Script phải chạy `nginx -t` trước và sau, lỗi thì tự gỡ file vừa thêm. Không xin mật khẩu qua chat.
+5. Cài gói bằng apt thì đặt `NEEDRESTART_MODE=l` để không tự khởi động lại dịch vụ của người khác.
+
+Chép cơ sở dữ liệu SQLite lên VPS: tạo bản chụp bằng hàm `backup` của `sqlite3` (Python), đừng chép thẳng tệp đang mở.
+
+## N. Tên miền qua Cloudflare
+- Tra `nslookup -type=NS` trước: dùng Cloudflare thì IP trả về là của Cloudflare, không phải VPS.
+- Chế độ SSL "Full" mà VPS chưa có khối `443` cho tên miền thì `https` **hiện nhầm web khác** trên cùng máy. Chạy certbot là hết.
+- Lấy IP thật của khách để giới hạn gửi form: trong khối `server` thêm `set_real_ip_from` cho từng dải ở cloudflare.com/ips và `real_ip_header CF-Connecting-IP;`.
+- Có tên miền rồi thì cho app chỉ nghe `127.0.0.1`, đóng cổng truy cập tạm.
+- Đổi `SITE_URL` xong phải build lại.
+
+## O. Sao lưu và chống virus
+- Sao lưu SQLite, thư mục ảnh và tệp `.env` vào một tệp nén, crontab hằng ngày, giữ 30 ngày. Kiểm tra `pragma integrity_check`. **Chạy thử ngay** sau khi cài. Mỗi tuần tải một bản về máy khác.
+- ClamAV: cài `clamav clamav-freshclam`, không chạy daemon (đỡ tốn RAM), quét hằng tuần lúc đêm bằng `nice`, chỉ báo cáo, không tự xóa. Quét 55.000 tệp mất khoảng 19 phút.
+
+## P. Lỗi và lưu ý thêm
+| Hiện tượng | Nguyên nhân, cách sửa |
+|---|---|
+| Google Sheet hiện cả giờ ở cột ngày | Sau `appendRow` đặt `setNumberFormat("dd/mm/yyyy")` cho ô đó |
+| Dữ liệu form bắt đầu bằng `=`, `+` thành công thức | Thêm dấu `'` đằng trước khi ghi vào Sheet |
+| Tắt `npm start` rồi mà cổng vẫn bận (Windows) | Tiến trình `node` con còn chạy: `Get-NetTCPConnection -LocalPort CONG` để tìm và tắt |
+
+Kho GitHub để **riêng tư** nếu có ảnh học viên, bảng giá, tài liệu của khách. Không ghi IP và cổng SSH vào tệp trong kho.

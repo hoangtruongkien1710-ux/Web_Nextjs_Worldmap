@@ -16,6 +16,6 @@ export const badges = {
   hocVien: [[BadgeCheck, "Chứng nhận", "Sau mỗi khóa học"], [TrendingUp, "Tiến bộ từng chặng", "Lộ trình rõ ràng"]],
   hopTac: [[Handshake, "Hợp tác lâu dài", "Quyền lợi rõ ràng"], [Building2, "Doanh nghiệp – Nhà trường", "Chương trình riêng"]],
   doanhNghiep: [[Building2, "Học tại nhà máy", "Hoặc tại trung tâm"], [TrendingUp, "Báo cáo định kỳ", "Gửi phòng nhân sự"]],
-  truongHoc: [[BookOpen, "Giáo trình bản quyền", "Phonics, Workbook"], [Handshake, "Triển khai nhanh", "1–2 tuần sau khi ký"]],
+  truongHoc: [[BookOpen, "Giáo trình bản quyền", "Phonics, Workbook"], [Handshake, "Giáo viên mở lớp", "Sau 1–2 tuần kể từ khi ký"]],
   lienHe: [[Phone, "0984.938.163", "Hotline và Zalo"], [MapPin, "3 cơ sở", "Chọn nơi gần bạn"]],
 } satisfies Record<string, Badge[]>;

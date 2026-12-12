@@ -38,7 +38,7 @@ export default function LandingLayout({ children }: { children: React.ReactNode 
         <a className="skip" href="#noi-dung">Bỏ qua menu</a>
         <Header menu={menu} home="#noi-dung" signup="#dang-ky" />
         <main id="noi-dung">{children}</main>
-        <Footer menu={menu} home="#noi-dung" signup="#dang-ky" />
+        <Footer menu={menu} home="#noi-dung" />
       </body>
     </html>
   );

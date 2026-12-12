@@ -18,7 +18,7 @@ Sửa mã Apps Script sau này phải **triển khai phiên bản mới** thì m
 ## 2. Cần chuẩn bị
 
 - VPS Ubuntu 24.04 (1GB RAM trở lên).
-- Tên miền (tài liệu này dùng `worldmapedu.vn`; khác thì sửa trong `deploy/nginx.conf` và `app.env`).
+- Tên miền (tài liệu này dùng `worldmap.edu.vn`; khác thì sửa trong `deploy/nginx.conf` và `app.env`).
 - Một kho GitHub **riêng tư** chứa mã nguồn.
 
 ## 3. Cài VPS (làm một lần, bằng root)
@@ -69,7 +69,7 @@ Tạo bản ghi A cho `@` và `www` trỏ về IP của VPS, đợi nhận, rồ
 
 ```bash
 apt-get install -y certbot python3-certbot-nginx
-certbot --nginx -d worldmapedu.vn -d www.worldmapedu.vn --redirect
+certbot --nginx -d worldmap.edu.vn -d www.worldmap.edu.vn --redirect
 ```
 
 ## 5. Mở cho Google (chỉ khi đã duyệt nội dung)
@@ -77,13 +77,13 @@ certbot --nginx -d worldmapedu.vn -d www.worldmapedu.vn --redirect
 1. `app.env`: `SITE_INDEXING=on`.
 2. Xóa dòng `X-Robots-Tag` trong `/etc/nginx/sites-available/worldmap`, rồi `nginx -t && systemctl reload nginx`.
 3. `worldmap-deploy` (phải build lại).
-4. Thêm web vào Google Search Console, gửi `https://worldmapedu.vn/sitemap.xml`.
+4. Thêm web vào Google Search Console, gửi `https://worldmap.edu.vn/sitemap.xml`.
 
 ## 6. Cập nhật web
 
 | Việc | Làm ở đâu |
 |---|---|
-| Đăng, sửa, xóa tin tức | `https://worldmapedu.vn/admin` (bấm xuất bản là hiện ngay) |
+| Đăng, sửa, xóa tin tức | `https://worldmap.edu.vn/admin` (bấm xuất bản là hiện ngay) |
 | Sửa giao diện, học phí, nội dung các trang | Sửa mã trên máy |
 
 Sau khi sửa mã: `npm run typecheck && npm test && npm run build` → xem thử → commit, push → trên VPS chạy `worldmap-deploy`.

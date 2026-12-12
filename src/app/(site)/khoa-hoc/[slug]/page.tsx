@@ -1,10 +1,10 @@
 import { notFound } from "next/navigation";
 import { Phone } from "lucide-react";
-import { ContactAside, Faq, PageHero, Photo, PhotoSlider, PosterRow, PriceTable, ProgramCards, Section, Stack, Steps, StudentGrid, Ticks, Head } from "@/components/blocks";
+import { ContactAside, Faq, Features, ImageBoxes, PageHero, PhotoSlider, PosterRow, PriceTable, ProgramCards, Section, Stack, Steps, StudentGrid, Ticks, Head } from "@/components/blocks";
 import { badges } from "@/data/badges";
 import RegisterForm from "@/components/RegisterForm";
 import { programs } from "@/data/courses";
-import { faqs, hskLesson } from "@/data/content";
+import { courseBenefits, faqs, hskLesson, kidsActivities, kidsLearn } from "@/data/content";
 import { site } from "@/data/site";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -50,6 +50,22 @@ export default async function Course({ params }: Props) {
             </li>
           ))}
         </ol>
+      </Section>
+
+      {p.id === "tieng-anh-tre-em" && (
+        <Section title="Con học gì ở WorldMap?" sub="Chương trình Kids & Phonics: ngữ âm chuẩn, kể chuyện, trò chơi ngôn ngữ.">
+          <ImageBoxes items={kidsLearn} />
+          <h3 className="after-table">Hoạt động ngoại khóa</h3>
+          <ul className="chip-cards">
+            {kidsActivities.map(({ icon: Icon, title }) => (
+              <li key={title}><Icon size={24} aria-hidden /> {title}</li>
+            ))}
+          </ul>
+        </Section>
+      )}
+
+      <Section title="Học tại WorldMap được gì?">
+        <Features cols={courseBenefits(p.id).length === 4 ? 4 : 3} items={courseBenefits(p.id)} />
       </Section>
 
       <Section id="hoc-phi" title="Học phí">

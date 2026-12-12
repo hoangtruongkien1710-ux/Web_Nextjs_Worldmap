@@ -3,29 +3,24 @@ import { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Phone } from "lucide-react";
+import { Menu, Phone, X } from "lucide-react";
 import { nav, site } from "@/data/site";
 
 export default function Header({ menu = nav, home = "/", signup = "/lien-he#dang-ky" }: { menu?: { href: string; label: string }[]; home?: string; signup?: string }) {
   const path = usePathname();
-  const [compact, setCompact] = useState(false);
+  const [open, setOpen] = useState(false);
 
+  // Điện thoại: đổi trang thì đóng menu; bấm Esc cũng đóng.
+  useEffect(() => setOpen(false), [path]);
   useEffect(() => {
-    let last = window.scrollY;
-    // Điện thoại: cuộn xuống thu menu, cuộn lên hiện lại.
-    const onScroll = () => {
-      const y = window.scrollY;
-      if (Math.abs(y - last) > 8) {
-        setCompact(y > last && y > 200);
-        last = y;
-      }
-    };
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [open]);
 
   return (
-    <header className={`site-header${compact ? " is-compact" : ""}`}>
+    <header className="site-header">
       <div className="wrap header-row">
         <Link className="brand" href={home}>
           <Image src="/assets/logo.webp" alt="" width={52} height={52} priority />
@@ -34,11 +29,11 @@ export default function Header({ menu = nav, home = "/", signup = "/lien-he#dang
             <small>{site.slogan}</small>
           </span>
         </Link>
-        <nav className="main-nav" aria-label="Menu chính">
+        <nav id="menu-chinh" className={`main-nav${open ? " is-open" : ""}`} aria-label="Menu chính">
           {menu.map((n) => {
             const here = n.href === "/" ? path === "/" : path.startsWith(n.href);
             return (
-              <Link key={n.href} href={n.href} aria-current={here ? "page" : undefined}>
+              <Link key={n.href} href={n.href} aria-current={here ? "page" : undefined} onClick={() => setOpen(false)}>
                 {n.label}
               </Link>
             );
@@ -49,6 +44,9 @@ export default function Header({ menu = nav, home = "/", signup = "/lien-he#dang
             <Phone size={18} aria-hidden /> {site.phone}
           </a>
           <Link className="btn btn-gold" href={signup}>Đăng ký</Link>
+          <button type="button" className="menu-btn" aria-expanded={open} aria-controls="menu-chinh" aria-label={open ? "Đóng menu" : "Mở menu"} onClick={() => setOpen(!open)}>
+            {open ? <X size={28} aria-hidden /> : <Menu size={28} aria-hidden />}
+          </button>
         </div>
       </div>
     </header>

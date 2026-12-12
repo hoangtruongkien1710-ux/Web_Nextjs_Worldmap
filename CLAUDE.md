@@ -46,7 +46,7 @@ Website nhiều trang (khách yêu cầu, **không phải landing page**).
 | `src/components/blocks.tsx` | Khối dùng chung: PageHero, HeroShot, Stack, PhotoSlider, ImageBoxes, ClassMoments, PosterRow, Section, ProgramCards, StudentGrid, CampusList, Features, Steps, PriceTable, CtaBand, Photo |
 | `src/components/Slider.tsx` | Slide ảnh |
 | `src/data/badges.ts` | 3 thẻ slogan trên ảnh đầu mỗi trang |
-| `src/components/{Header,Footer,RegisterForm}.tsx` | Menu, chân trang (logo, nút nổi "Liên hệ" mở số, Zalo, Facebook), form |
+| `src/components/{Header,Footer,RegisterForm}.tsx` | Menu, chân trang (logo, nút tròn gọi điện mở số, Zalo, Facebook), form |
 | `src/data/courses.ts` | Chương trình và **học phí** |
 | `src/data/partners.ts` | Nội dung hợp tác |
 | `src/data/content.ts` | Lý do chọn, học viên, hỏi đáp, buổi học HSK |
@@ -64,7 +64,7 @@ Website nhiều trang (khách yêu cầu, **không phải landing page**).
 - Không dùng `lop_online_*.jpg` (lộ thông tin cá nhân). `face_wm_8` trùng `face_wm_6`.
 - Nút chính: nền vàng, chữ navy. Không đặt chữ trắng trên `--sky`.
 - Giá và liên hệ chỉ khai báo ở `src/data/`.
-- Điện thoại trước. Không dùng nút ☰. Không tràn ngang ở 360px.
+- Điện thoại trước. Menu điện thoại là nút ☰ xổ danh sách (khách yêu cầu 12/2026). Không tràn ngang ở 360px.
 - Không sửa tệp gốc trong `Picture/`, `Price/`; bản nén để ở `public/assets/`.
 - Không đưa lên mạng khi khách chưa đồng ý.
 

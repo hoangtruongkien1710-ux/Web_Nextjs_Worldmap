@@ -28,8 +28,8 @@
 
 @media (prefers-reduced-motion: no-preference) {
   /* Vệt sáng chạy qua nút đăng ký. */
-  body:has(.lp) .btn-gold, body:has(.lp) .quick a.quick-main { position: relative; overflow: hidden; isolation: isolate; }
-  body:has(.lp) .btn-gold::after, body:has(.lp) .quick a.quick-main::after {
+  body:has(.lp) .btn-gold { position: relative; overflow: hidden; isolation: isolate; }
+  body:has(.lp) .btn-gold::after {
     content: ""; position: absolute; inset: 0; pointer-events: none;
     background: linear-gradient(110deg, transparent 30%, rgb(255 255 255 / .75) 48%, transparent 66%);
     translate: -110% 0; animation: shine 3s var(--ease) infinite;

@@ -1,10 +1,10 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ClipboardCheck, MessageCircle, Phone } from "lucide-react";
+import { MessageCircle, Phone } from "lucide-react";
 import { programs } from "@/data/courses";
 import { campuses, nav, site } from "@/data/site";
 
-export default function Footer({ menu = nav, home = "/", signup = "/lien-he#dang-ky" }: { menu?: { href: string; label: string }[]; home?: string; signup?: string }) {
+export default function Footer({ menu = nav, home = "/" }: { menu?: { href: string; label: string }[]; home?: string }) {
   return (
     <>
       <footer className="footer">
@@ -41,10 +41,7 @@ export default function Footer({ menu = nav, home = "/", signup = "/lien-he#dang
           </div>
         </div>
       </footer>
-      <nav className="quick" aria-label="Liên hệ nhanh">
-        <button type="button" popoverTarget="lien-he-nhanh"><Phone size={20} aria-hidden /> Liên hệ</button>
-        <Link href={signup} className="quick-main"><ClipboardCheck size={20} aria-hidden /> Đăng ký</Link>
-      </nav>
+      <button type="button" className="quick" popoverTarget="lien-he-nhanh" aria-label="Liên hệ: gọi điện, Zalo, Facebook"><Phone size={26} aria-hidden /></button>
       {/* popover của trình duyệt: bấm ra ngoài hoặc Esc là đóng, không cần JavaScript */}
       <div id="lien-he-nhanh" className="contact-pop" popover="auto">
         <a href={site.tel}><Phone size={20} aria-hidden /> {site.phone}</a>

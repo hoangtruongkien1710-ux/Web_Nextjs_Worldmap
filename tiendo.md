@@ -72,3 +72,13 @@
 - Đưa web lên VPS dùng chung (chạy thử, chưa có tên miền và HTTPS, chưa cho Google lập chỉ mục): PM2 tự khởi động, sao lưu hằng ngày giữ 30 ngày. Chống virus ClamAV chờ khách chạy lệnh sudo. Còn thiếu: tên miền, HTTPS.
 - Gắn tên miền worldmap.edu.vn, HTTPS tự gia hạn; đóng cổng truy cập tạm. Chống virus đã cài. Còn chờ khách duyệt để bật SITE_INDEXING=on.
 - Theo khách: bỏ thẻ chị Thuỷ ở trang Giới thiệu; sửa icon thẻ ảnh bị cắt ở trang đích.
+- Bổ sung bài học của dự án (giao diện, trải nghiệm, VPS) vào `Kinh_nghiem_web/`.
+- Theo khách: Tầm nhìn, Sứ mệnh trả về nguyên văn hồ sơ năng lực (trước đó tôi tự đặt tiêu đề và đảo thứ tự). Sửa vài chỗ lệch hồ sơ: cấp độ 3 tiếng Trung, thẻ 1–2 tuần, tên miền mặc định.
+- Rà lại toàn bộ chữ lấy từ hồ sơ năng lực: đưa tiêu đề, thứ tự, câu chữ về sát nguyên văn (4 cấp độ, lợi ích, quy trình, tài chính, trụ cột đối tác, pháp lý); bỏ 3 mục tự soạn Kết nối/Đào tạo/Phát triển ở trang Giới thiệu. Quy tắc: nội dung từ tài liệu khách thì giữ nguyên văn, không tự đặt tiêu đề.
+- Bổ sung bài học giữ nguyên văn tài liệu khách vào `Kinh_nghiem_web/02-UX`.
+- Theo khách: bỏ thanh nút dưới đáy điện thoại (Liên hệ, Đăng ký); còn một nút tròn gọi điện ở góc phải dưới, giống nhau trên máy tính, điện thoại và trang đích. Bấm vào mở số điện thoại, Zalo, Facebook.
+- Theo khách: menu điện thoại đổi sang nút ☰ xổ danh sách (≤960px); đã sửa CLAUDE.md, Kehoach.md, Kinh_nghiem_web/02.
+- Sửa lỗi CSS do tôi làm hỏng khi bỏ mục Kết nối/Đào tạo/Phát triển (khối Tầm nhìn, bảng thông tin bị hẹp trên điện thoại). Đã thêm cách kiểm tra cột hẹp vào Kinh_nghiem_web/01.
+- Theo khách: phần giới thiệu WorldMap (trang Giới thiệu, trang chủ, trang đích) dùng đúng 2 đoạn văn của hồ sơ năng lực, in đậm "WorldMap Edu" và "chiếc cầu nối".
+- Theo khách: trang hợp tác doanh nghiệp (phần A, trang 5–11) và trường học (phần B, trang 12–14) làm đủ ý, đúng thứ tự và nguyên văn hồ sơ; trang Hợp tác thêm "Đối tác lý tưởng" (trang 15). Dữ liệu ở `src/data/partners.ts`.
+- Theo khách: trang khóa học thêm mục "Học tại WorldMap được gì?" (4 khóa, theo hồ sơ), Tiếng Anh trẻ em thêm "Con học gì" + hoạt động ngoại khóa, IELTS thêm cột mã lớp, các khóa tiếng Anh ghi "Bảng giá áp dụng năm 2026".

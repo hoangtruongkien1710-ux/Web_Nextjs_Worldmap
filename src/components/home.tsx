@@ -47,7 +47,7 @@ export function Intro() {
           <p className="eyebrow">Về chúng tôi</p>
           <h2>WorldMap Edu</h2>
           <p className="intro-slogan">Cầu nối đến <em>tri thức</em> và <em>cơ hội</em></p>
-          <p>Tại Bắc Ninh, WorldMap Edu đào tạo tiếng Anh và tiếng Trung ứng dụng cho trẻ em, học sinh và người đi làm, với giáo trình chuẩn hóa và lớp xếp theo bài kiểm tra đầu vào.</p>
+          <p><strong>WorldMap Edu</strong> là hệ thống Trung tâm Ngoại ngữ &amp; Kỹ năng tại Bắc Ninh, chuyên cung cấp giải pháp đào tạo ngoại ngữ ứng dụng và kỹ năng làm việc thực tế – kết hợp giáo trình chuẩn hóa với công nghệ quản trị đào tạo hiện đại.</p>
           {purpose.map((x) => (
             <div key={x.label} className="intro-box">
               <h3>{x.label}</h3>

@@ -1,7 +1,7 @@
-import { Building2, FileDown, Headset, Megaphone, Scale, School, Tv } from "lucide-react";
-import { CtaBand, Features, ImageBoxes, PageHero, PhotoSlider, Section } from "@/components/blocks";
+import { Building2, FileDown, School } from "lucide-react";
+import { CtaBand, Features, ImageBoxes, PageHero, PhotoSlider, Section, Ticks } from "@/components/blocks";
 import { badges } from "@/data/badges";
-import { profilePdf } from "@/data/partners";
+import { idealEnterprise, idealSchools, partnerClosing, pillars, profilePdf } from "@/data/partners";
 
 export const metadata = {
   title: "Hợp tác",
@@ -26,15 +26,14 @@ export default function Partners() {
         />
       </Section>
 
-      <Section title="Bốn điểm đối tác được bảo đảm">
-        <Features
-          items={[
-            { icon: Scale, title: "Pháp lý minh bạch", text: "Đủ tư cách pháp nhân, hợp đồng đào tạo và liên kết rõ ràng." },
-            { icon: Tv, title: "Cơ sở và công nghệ", text: "Phòng Standard, Premium, TV tương tác, phần mềm quản lý lớp." },
-            { icon: Headset, title: "Chăm sóc học viên", text: "Tiếp đón, kiểm tra đầu vào, điểm danh, báo cáo tiến bộ." },
-            { icon: Megaphone, title: "Thương hiệu đồng bộ", text: "Hỗ trợ truyền thông, tuyển sinh, ấn phẩm." },
-          ]}
-        />
+      <Section title="Bốn trụ cột giá trị cho đối tác">
+        <Features items={pillars} />
+      </Section>
+      <Section title="Đối tác lý tưởng của WorldMap Edu" sub={partnerClosing}>
+        <h3 className="after-table">Doanh nghiệp</h3>
+        <Features items={idealEnterprise} />
+        <h3 className="after-table">Trường học và giáo viên</h3>
+        <Ticks items={idealSchools} />
       </Section>
       <Section title="Tại trung tâm">
         <PhotoSlider label="Hình ảnh trung tâm" ids={["toa-nha", "loi-vao", "co-giao-va-be", "lop-nghe-gop-y"]} />

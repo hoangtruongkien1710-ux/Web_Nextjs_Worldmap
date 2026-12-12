@@ -1,7 +1,7 @@
 import { FileDown, Phone } from "lucide-react";
 import { CtaBand, Features, ImageBoxes, PageHero, PhotoSlider, PriceTable, Section, Stack, Steps } from "@/components/blocks";
 import { badges } from "@/data/badges";
-import { profilePdf, schoolModels, schoolProcess, schoolPrograms, schoolSupport } from "@/data/partners";
+import { compare, pillars, profilePdf, schoolCertificate, schoolModels, schoolProcess, schoolPrograms, schoolSupport, schoolTagline, teacherStandard } from "@/data/partners";
 import { site } from "@/data/site";
 
 export const metadata = {
@@ -10,19 +10,20 @@ export const metadata = {
   alternates: { canonical: "/hop-tac/truong-hoc" },
 };
 
+// Thứ tự các mục theo phần B của hồ sơ năng lực (trang 12–14).
 export default function Schools() {
   return (
     <>
-      <PageHero title="Trường học và giáo viên" lead="Cùng đào tạo và phát triển chương trình tiếng Anh, đồng hành kiến tạo thế hệ tự tin, hội nhập." photos={["loi-vao", "co-giao-va-be", "lop-thieu-nhi"]} badges={badges.truongHoc} crumbs={[{ href: "/hop-tac", label: "Hợp tác" }]}>
+      <PageHero title="Hợp tác đào tạo & phát triển chương trình tiếng Anh" lead={schoolTagline} photos={["loi-vao", "co-giao-va-be", "lop-thieu-nhi"]} badges={badges.truongHoc} crumbs={[{ href: "/hop-tac", label: "Hợp tác" }]}>
         <a className="btn btn-gold btn-lg" href={site.tel}><Phone size={18} aria-hidden /> Gọi {site.phone}</a>
         <a className="btn btn-line btn-lg" href={profilePdf} download><FileDown size={18} aria-hidden /> Hồ sơ năng lực</a>
       </PageHero>
 
-      <Section title="Ba mô hình hợp tác">
-        <ImageBoxes items={schoolModels} />
+      <Section title="4 trụ cột giá trị cho đối tác">
+        <Features items={pillars} />
       </Section>
 
-      <Section title="Chương trình tiếng Anh">
+      <Section title="Hệ thống chương trình tiếng Anh">
         <div className="about-grid">
           <Stack ids={["lop-thieu-nhi", "co-giao-va-be"]} />
           <div className="room-list">
@@ -33,31 +34,26 @@ export default function Schools() {
         </div>
       </Section>
 
-      <Section title="WorldMap hỗ trợ vận hành từ A đến Z" sub="Giáo viên Việt Nam có chứng chỉ quốc tế và kinh nghiệm dạy trẻ; giáo viên nước ngoài có bằng đại học, TESOL/CELTA/TEFL và giấy phép lao động.">
+      <Section title="3 mô hình hợp tác linh hoạt">
+        <ImageBoxes items={schoolModels} />
+      </Section>
+
+      <Section title="WorldMap hỗ trợ vận hành từ A–Z">
         <Features items={schoolSupport} />
+        <p className="callout">{teacherStandard}</p>
       </Section>
 
       <Section title="Tự mở lớp hay hợp tác?">
         <div className="panel">
-          <PriceTable
-            table={{
-              title: "So sánh cho giáo viên",
-              columns: ["Tiêu chí", "Tự mở lớp", "Hợp tác cùng WorldMap"],
-              rows: [
-                ["Pháp lý", "Tự lo đăng ký kinh doanh, thuế", "Có sẵn pháp nhân, giấy phép, hợp đồng"],
-                ["Mặt bằng", "Tự thuê, tự đầu tư thiết bị", "Phòng học chuẩn, đến là dạy"],
-                ["Tuyển sinh", "Tự chạy quảng cáo, tư vấn", "Trung tâm hỗ trợ truyền thông, tư vấn"],
-                ["Vận hành", "Vừa dạy vừa điểm danh, thu phí", "Tập trung chuyên môn"],
-                ["Thời gian khởi động", "Thường 3–6 tháng", "1–2 tuần sau khi ký"],
-              ],
-            }}
-          />
+          <PriceTable table={{ title: "So sánh cho giáo viên", columns: ["Tiêu chí", "Tự mở lớp / Tự triển khai", "Hợp tác cùng WorldMap Edu"], rows: compare }} />
         </div>
       </Section>
 
-      <Section title="Bốn bước triển khai">
+      <Section title="Quy trình triển khai 4 bước">
         <Steps items={schoolProcess} />
+        <p className="callout">{schoolCertificate}</p>
       </Section>
+
       <Section title="Học cùng WorldMap">
         <PhotoSlider label="Lớp học" ids={["lop-thieu-nhi", "co-giao-dung-lop", "giao-vien-ban-ngu", "nhan-chung-nhan"]} />
       </Section>

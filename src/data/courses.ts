@@ -28,6 +28,7 @@ export type Program = {
 const englishNotes = [
   "Học phí trên là giá niêm yết. Ưu đãi áp dụng theo từng thời điểm.",
   "Học viên được xếp lớp theo bài test đầu vào.",
+  "Bảng giá áp dụng năm 2026.",
 ];
 
 export const programs: Program[] = [
@@ -151,18 +152,18 @@ export const programs: Program[] = [
     tables: [
       {
         title: "Chương trình IELTS",
-        columns: ["Khóa học", "Mục tiêu", "Thời lượng", "Sĩ số", "Giáo trình", "Học phí / khóa"],
+        columns: ["Khóa học", "Mã lớp", "Mục tiêu", "Thời lượng", "Sĩ số", "Giáo trình", "Học phí / khóa"],
         rows: [
-          ["IELTS Foundation", "Band 0 – 3.5", "20 buổi, ~3 tháng", "8–12", "Mindset Foundation", "8.600.000đ"],
-          ["IELTS Mindset 1", "Band 3.5 – 4.5", "30 buổi, ~4 tháng", "8–12", "Mindset 1", "12.900.000đ"],
-          ["IELTS Mindset 2", "Band 4.5 – 5.5", "30 buổi, ~4 tháng", "6–10", "Mindset 2", "14.400.000đ"],
-          ["IELTS Mindset 3", "Band 5.5 – 6.5", "40 buổi, ~5 tháng", "6–10", "Mindset 3", "21.500.000đ"],
+          ["IELTS Foundation", "IELTS FDN", "Band 0 – 3.5", "20 buổi, ~3 tháng", "8–12", "Mindset Foundation", "8.600.000đ"],
+          ["IELTS Mindset 1", "IELTS M1", "Band 3.5 – 4.5", "30 buổi, ~4 tháng", "8–12", "Mindset 1", "12.900.000đ"],
+          ["IELTS Mindset 2", "IELTS M2", "Band 4.5 – 5.5", "30 buổi, ~4 tháng", "6–10", "Mindset 2", "14.400.000đ"],
+          ["IELTS Mindset 3", "IELTS M3", "Band 5.5 – 6.5", "40 buổi, ~5 tháng", "6–10", "Mindset 3", "21.500.000đ"],
         ],
       },
       {
         title: "Kèm riêng",
-        columns: ["Khóa học", "Thời lượng", "Giáo trình", "Học phí / buổi"],
-        rows: [["IELTS 1–1: luyện đề và kỹ năng", "2 tiếng/buổi, lịch linh hoạt", "Soạn riêng", "1.500.000đ"]],
+        columns: ["Khóa học", "Mã lớp", "Thời lượng", "Giáo trình", "Học phí / buổi"],
+        rows: [["IELTS 1–1: luyện đề và kỹ năng", "IELTS 1–1", "2 tiếng/buổi, lịch linh hoạt", "Soạn riêng", "1.500.000đ"]],
       },
     ],
     notes: englishNotes,
