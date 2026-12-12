@@ -5,7 +5,7 @@ import { programs } from "@/data/courses";
 
 export const metadata = {
   title: "Khóa học tiếng Anh và tiếng Trung",
-  description: "Tiếng Trung và HSK, tiếng Anh trẻ em, IELTS, TOEIC tại Bắc Ninh. Xem lộ trình và học phí từng chương trình.",
+  description: "Tiếng Trung và HSK, tiếng Anh trẻ em, IELTS, TOEIC tại Bắc Ninh. Xem lộ trình, học phí từng chương trình và đăng ký kiểm tra đầu vào, xếp lớp đúng trình độ.",
   alternates: { canonical: "/khoa-hoc" },
 };
 

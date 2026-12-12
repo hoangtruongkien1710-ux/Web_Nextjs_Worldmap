@@ -3,8 +3,8 @@ import { badges } from "@/data/badges";
 import type { ImageId } from "@/data/images";
 
 export const metadata = {
-  title: "Học viên",
-  description: "Kết quả IELTS của học viên WorldMap Edu và hình ảnh các lớp học, lớp khai giảng tại Bắc Ninh.",
+  title: "Học viên và kết quả IELTS tại Bắc Ninh",
+  description: "Kết quả IELTS của học viên WorldMap Edu cùng hình ảnh các lớp học, lớp khai giảng thật tại các cơ sở ở Bắc Ninh. Xem điểm số, tên trường và các lớp đang học.",
   alternates: { canonical: "/hoc-vien" },
 };
 

@@ -5,8 +5,8 @@ import { purpose } from "@/data/content";
 import { campuses, site } from "@/data/site";
 
 export const metadata = {
-  title: "Giới thiệu",
-  description: "WorldMap Edu là hệ thống trung tâm ngoại ngữ và kỹ năng tại Bắc Ninh: tầm nhìn, sứ mệnh, pháp lý, ban lãnh đạo và cơ sở vật chất.",
+  title: "Giới thiệu trung tâm ngoại ngữ tại Bắc Ninh",
+  description: "WorldMap Edu là hệ thống trung tâm ngoại ngữ và kỹ năng tại Bắc Ninh: tầm nhìn, sứ mệnh, pháp lý, ban lãnh đạo, đội ngũ giáo viên và cơ sở vật chất.",
   alternates: { canonical: "/gioi-thieu" },
 };
 

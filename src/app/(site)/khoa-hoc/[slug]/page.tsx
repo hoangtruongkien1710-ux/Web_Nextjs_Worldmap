@@ -18,7 +18,7 @@ export async function generateMetadata({ params }: Props) {
   if (!p) return {};
   return {
     title: `Khóa học ${p.name} tại Bắc Ninh`,
-    description: `${p.summary} Học phí từ ${p.from}. Hotline ${site.phone}.`,
+    description: `${p.summary} Học phí từ ${p.from}. Kiểm tra đầu vào, xếp lớp đúng trình độ. Hotline ${site.phone}.`,
     alternates: { canonical: `/khoa-hoc/${p.id}` },
   };
 }

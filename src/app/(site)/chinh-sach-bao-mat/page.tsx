@@ -3,7 +3,7 @@ import { site } from "@/data/site";
 
 export const metadata = {
   title: "Chính sách bảo mật",
-  description: "WorldMap Edu thu thập và dùng thông tin đăng ký của bạn như thế nào.",
+  description: "Chính sách bảo mật của WorldMap Edu: thu thập, sử dụng, lưu trữ thông tin đăng ký của bạn như thế nào và cách liên hệ để yêu cầu chỉnh sửa, xóa.",
   alternates: { canonical: "/chinh-sach-bao-mat" },
 };
 

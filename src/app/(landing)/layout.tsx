@@ -3,6 +3,8 @@ import type { Metadata, Viewport } from "next";
 import { Be_Vietnam_Pro } from "next/font/google";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import JsonLd from "@/components/JsonLd";
+import { organization } from "@/data/organization";
 import { site } from "@/data/site";
 import "../(site)/globals.css";
 import "./landing.css";
@@ -39,6 +41,7 @@ export default function LandingLayout({ children }: { children: React.ReactNode 
         <Header menu={menu} home="#noi-dung" signup="#dang-ky" />
         <main id="noi-dung">{children}</main>
         <Footer menu={menu} home="#noi-dung" />
+        <JsonLd data={organization} />
       </body>
     </html>
   );

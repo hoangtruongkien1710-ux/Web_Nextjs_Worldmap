@@ -53,7 +53,7 @@ Website nhiều trang (khách yêu cầu, **không phải landing page**).
 | `src/data/{site,images}.ts` | Hotline, cơ sở, menu · danh sách ảnh theo id |
 | `src/lib/lead.ts` (+ test) | Kiểm tra dữ liệu form |
 | `DEPLOY.md`, `deploy/` | Cách đưa lên VPS, Nginx, systemd, mã Apps Script |
-| `src/components/JsonLd.tsx` | Dữ liệu có cấu trúc cho Google |
+| `src/components/{JsonLd,Crumbs}.tsx`, `src/data/organization.ts` | Dữ liệu có cấu trúc cho Google: tổ chức, breadcrumb (tên trang khai ở `(site)/layout.tsx`) |
 | `scripts/media.py` | Tạo `public/assets/` từ ảnh, video, PDF gốc |
 
 ## Quy tắc

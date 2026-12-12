@@ -5,8 +5,8 @@ import { compare, pillars, profilePdf, schoolCertificate, schoolModels, schoolPr
 import { site } from "@/data/site";
 
 export const metadata = {
-  title: "Hợp tác tiếng Anh với trường học và giáo viên",
-  description: "Liên kết tiếng Anh tăng cường tại trường mầm non, tiểu học, THCS; giáo viên mở lớp tại WorldMap; workshop, trại hè.",
+  title: "Hợp tác tiếng Anh với trường học, giáo viên",
+  description: "Liên kết tiếng Anh tăng cường tại trường mầm non, tiểu học, THCS; giáo viên mở lớp tại WorldMap; workshop, trại hè. Giáo viên mở lớp sau 1–2 tuần kể từ khi ký.",
   alternates: { canonical: "/hop-tac/truong-hoc" },
 };
 

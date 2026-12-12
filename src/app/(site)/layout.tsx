@@ -3,7 +3,10 @@ import { Be_Vietnam_Pro } from "next/font/google";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import JsonLd from "@/components/JsonLd";
-import { campuses, site } from "@/data/site";
+import { organization } from "@/data/organization";
+import Crumbs from "@/components/Crumbs";
+import { programs } from "@/data/courses";
+import { nav, site } from "@/data/site";
 import "./globals.css";
 
 const font = Be_Vietnam_Pro({
@@ -14,7 +17,7 @@ const font = Be_Vietnam_Pro({
 
 const title = "WorldMap Edu – Tiếng Anh, tiếng Trung tại Bắc Ninh";
 const description =
-  "Trung tâm ngoại ngữ WorldMap Edu: tiếng Anh trẻ em, IELTS, TOEIC, tiếng Trung và HSK. 3 cơ sở tại Bắc Ninh. Hotline 0984.938.163.";
+  "Trung tâm ngoại ngữ WorldMap Edu: tiếng Anh trẻ em, IELTS, TOEIC, tiếng Trung và HSK. 3 cơ sở tại Bắc Ninh, xếp lớp theo bài test đầu vào. Hotline 0984.938.163.";
 // Chỉ cho Google lập chỉ mục khi đặt SITE_INDEXING=on (đọc lúc build).
 const indexing = process.env.SITE_INDEXING === "on";
 
@@ -28,21 +31,13 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = { themeColor: "#0a2472", viewportFit: "cover" };
 
-const organization = {
-  "@type": "EducationalOrganization",
-  name: site.name,
-  alternateName: site.fullName,
-  legalName: site.company,
-  taxID: site.taxCode,
-  url: site.url,
-  logo: new URL("/assets/logo.webp", site.url).href,
-  telephone: site.tel.replace("tel:0", "+84"),
-  sameAs: [site.facebook],
-  location: campuses.map((c) => ({
-    "@type": "Place",
-    name: c.name,
-    address: { "@type": "PostalAddress", streetAddress: c.address, addressRegion: "Bắc Ninh", addressCountry: "VN" },
-  })),
+// Tên từng trang cho BreadcrumbList.
+const crumbLabels: Record<string, string> = {
+  ...Object.fromEntries(nav.map((n) => [n.href, n.label])),
+  ...Object.fromEntries(programs.map((x) => [`/khoa-hoc/${x.id}`, x.name])),
+  "/hop-tac/doanh-nghiep": "Doanh nghiệp",
+  "/hop-tac/truong-hoc": "Trường học",
+  "/chinh-sach-bao-mat": "Chính sách bảo mật",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
@@ -54,6 +49,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <main id="noi-dung">{children}</main>
         <Footer />
         <JsonLd data={organization} />
+        <Crumbs base={site.url} labels={crumbLabels} />
       </body>
     </html>
   );

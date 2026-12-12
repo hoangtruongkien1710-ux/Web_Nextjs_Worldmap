@@ -4,8 +4,8 @@ import { badges } from "@/data/badges";
 import { idealEnterprise, idealSchools, partnerClosing, pillars, profilePdf } from "@/data/partners";
 
 export const metadata = {
-  title: "Hợp tác",
-  description: "WorldMap Edu hợp tác đào tạo tiếng Trung cho doanh nghiệp và chương trình tiếng Anh cùng trường học, giáo viên tại Bắc Ninh.",
+  title: "Hợp tác đào tạo ngoại ngữ cho đối tác",
+  description: "WorldMap Edu hợp tác đào tạo tiếng Trung cho nhân sự doanh nghiệp và phát triển chương trình tiếng Anh cùng trường học, giáo viên tại Bắc Ninh.",
   alternates: { canonical: "/hop-tac" },
 };
 

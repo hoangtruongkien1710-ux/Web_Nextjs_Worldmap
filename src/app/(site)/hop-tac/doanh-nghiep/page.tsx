@@ -8,8 +8,8 @@ import {
 import { site } from "@/data/site";
 
 export const metadata = {
-  title: "Đào tạo tiếng Trung cho nhân sự doanh nghiệp tại Bắc Ninh",
-  description: "Tiếng Trung thực chiến cho nhân sự doanh nghiệp: học tại nhà máy, tại trung tâm hoặc trực tuyến, lịch theo ca kíp, báo cáo định kỳ cho HR.",
+  title: "Tiếng Trung cho nhân sự doanh nghiệp Bắc Ninh",
+  description: "Tiếng Trung thực chiến cho nhân sự doanh nghiệp: học tại nhà máy, tại trung tâm hoặc trực tuyến, lịch theo ca kíp, báo cáo định kỳ cho bộ phận nhân sự.",
   alternates: { canonical: "/hop-tac/doanh-nghiep" },
 };
 

@@ -5,8 +5,8 @@ import { faqs } from "@/data/content";
 import { site } from "@/data/site";
 
 export const metadata = {
-  title: "Liên hệ và đăng ký tư vấn",
-  description: `Hotline/Zalo ${site.phone}. Ba cơ sở WorldMap Edu tại Võ Cường, Nam Sơn, Đại Đồng (Bắc Ninh).`,
+  title: "Liên hệ, đăng ký tư vấn ngoại ngữ Bắc Ninh",
+  description: `Hotline/Zalo ${site.phone}. Ba cơ sở WorldMap Edu tại Võ Cường, Nam Sơn, Đại Đồng (Bắc Ninh). Đăng ký để được tư vấn và xếp lớp.`,
   alternates: { canonical: "/lien-he" },
 };
 

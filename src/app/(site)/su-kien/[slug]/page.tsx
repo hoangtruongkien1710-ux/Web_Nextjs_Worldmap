@@ -66,6 +66,16 @@ export default async function Article({ params }: Props) {
       <CtaBand />
       <JsonLd
         data={{
+          "@type": "BreadcrumbList",
+          itemListElement: [
+            ["Trang chủ", "/"],
+            ["Sự kiện", "/su-kien"],
+            [p.title, `/su-kien/${p.slug}`],
+          ].map(([name, path], i) => ({ "@type": "ListItem", position: i + 1, name, item: new URL(path, site.url).href })),
+        }}
+      />
+      <JsonLd
+        data={{
           "@type": "Article",
           headline: p.title,
           description: p.summary,

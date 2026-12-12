@@ -82,3 +82,4 @@
 - Theo khách: phần giới thiệu WorldMap (trang Giới thiệu, trang chủ, trang đích) dùng đúng 2 đoạn văn của hồ sơ năng lực, in đậm "WorldMap Edu" và "chiếc cầu nối".
 - Theo khách: trang hợp tác doanh nghiệp (phần A, trang 5–11) và trường học (phần B, trang 12–14) làm đủ ý, đúng thứ tự và nguyên văn hồ sơ; trang Hợp tác thêm "Đối tác lý tưởng" (trang 15). Dữ liệu ở `src/data/partners.ts`.
 - Theo khách: trang khóa học thêm mục "Học tại WorldMap được gì?" (4 khóa, theo hồ sơ), Tiếng Anh trẻ em thêm "Con học gì" + hoạt động ngoại khóa, IELTS thêm cột mã lớp, các khóa tiếng Anh ghi "Bảng giá áp dụng năm 2026".
+- SEO theo SEO.md: tiêu đề, mô tả 100–160 ký tự có từ khóa từng trang; BreadcrumbList (Crumbs.tsx); dữ liệu tổ chức cả trang đích; robots chặn /admin, /api khi mở. Còn chờ: www→không www (script ~/www-ve-khong-www.sh trên VPS, cần sudo), mã xác minh Search Console, mã GA4, Google Business Profile, bật SITE_INDEXING=on khi sếp duyệt.
